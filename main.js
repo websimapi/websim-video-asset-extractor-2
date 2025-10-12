@@ -355,16 +355,26 @@ document.addEventListener('DOMContentLoaded', () => {
             throw new Error('Application ID must be 8 chars and Auth Code must be 3 chars.');
         }
         const header = new TextEncoder().encode(appId + appAuth);
-        const payload = new Uint8Array(header.length + dataBytes.length);
-        payload.set(header, 0);
-        payload.set(dataBytes, header.length);
+        // The Application Extension block header is 11 bytes. The payload here is what follows.
+        const fullPayload = new Uint8Array(header.length + dataBytes.length);
+        fullPayload.set(header, 0);
+        fullPayload.set(dataBytes, header.length);
+
+        // The data needs to be chunked into sub-blocks of max 255 bytes.
+        const subBlocks = createGifDataSubBlocks(fullPayload);
         
-        const subBlocks = createGifDataSubBlocks(payload);
-        const block = new Uint8Array(3 + subBlocks.length);
+        // Final block structure: 0x21, 0xFF, 0x0B, <11 bytes header>, <sub-blocks of data>, 0x00
+        // The gif.js library seems to handle sub-blocking, but doing it manually is safer for spec compliance.
+        // Let's create the full extension block manually.
+        
+        const block = new Uint8Array(3 + 11 + subBlocks.length);
         block[0] = 0x21; // Extension Introducer
         block[1] = 0xFF; // Application Extension Label
-        block[2] = 0x0B; // Block size (11)
-        block.set(subBlocks, 3);
+        block[2] = 11; // Block size for App ID + Auth Code
+        block.set(new TextEncoder().encode(appId), 3);
+        block.set(new TextEncoder().encode(appAuth), 3 + 8);
+        block.set(subBlocks, 3 + 11);
+        
         return block;
     }
 
@@ -397,6 +407,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         resetGridLines();
+        updateCellRects(); // <-- FIX: Initialize preview rectangles
         drawGridOverlay();
         setupDragListeners();
 
