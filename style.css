@@ -1,0 +1,282 @@
+:root {
+    --bg-color: #1a1a1a;
+    --text-color: #f0f0f0;
+    --primary-color: #007bff;
+    --primary-hover: #0056b3;
+    --border-color: #444;
+    --container-bg: #2c2c2c;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+.main-container {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+header {
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+}
+
+header h1 {
+    margin: 0;
+    color: var(--primary-color);
+}
+
+.controls {
+    background-color: var(--container-bg);
+    padding: 20px;
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.control-group.settings {
+    flex-grow: 1;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.c2pa-controls {
+    width: 100%;
+    justify-content: center;
+    background-color: rgba(0,0,0,0.2);
+    padding: 10px;
+    border-radius: 6px;
+}
+
+#c2pa-status {
+    font-style: italic;
+    font-size: 0.9em;
+}
+
+.control-group label {
+    font-weight: bold;
+}
+
+input[type="number"] {
+    width: 60px;
+    padding: 5px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+.padding-control-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.padding-control-group span {
+    font-weight: bold;
+}
+
+.padding-inputs {
+    display: flex;
+    gap: 5px;
+}
+
+.padding-inputs input[type="number"] {
+    width: 40px;
+    text-align: center;
+}
+
+input[type="range"] {
+    width: 120px;
+}
+
+.button, button {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.2s;
+}
+
+.button:hover, button:hover {
+    background-color: var(--primary-hover);
+}
+
+#file-name {
+    font-style: italic;
+    color: #ccc;
+}
+
+.content-area {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.video-container, .grid-wrapper {
+    background-color: var(--container-bg);
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.video-container h2, .grid-wrapper h2 {
+    margin-top: 0;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    /* Maintain aspect ratio of the container before video loads */
+    aspect-ratio: 16 / 9;
+    background-color: #000;
+    border-radius: 4px;
+    overflow: hidden; /* Ensures canvas corners are also rounded */
+}
+
+#grid-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Initially, let clicks go to the video */
+    z-index: 10;
+}
+
+#video-preview {
+    width: 100%;
+    height: 100%;
+    display: block; /* Removes bottom space under video element */
+    border-radius: 4px;
+}
+
+.grid-container {
+    display: grid;
+    gap: 5px;
+    aspect-ratio: 1 / 1;
+    border: 1px solid var(--border-color);
+    padding: 5px;
+}
+
+.cell-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex; /* Use flexbox for alignment */
+    flex-direction: column; /* Stack children vertically */
+    justify-content: center; /* Center main content (canvas/img) */
+    align-items: center; /* Center main content */
+}
+
+.cell-container .status {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    font-size: 0.75em;
+    text-align: center;
+    padding: 2px 0;
+    pointer-events: none;
+    z-index: 1; /* Ensure status is above the downloads overlay */
+}
+
+.download-links {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+}
+
+.cell-container:hover .download-links {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.download-links a {
+    color: white;
+    background-color: var(--primary-color);
+    padding: 5px 10px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.8em;
+}
+
+.download-links a:hover {
+    background-color: var(--primary-hover);
+}
+
+.grid-container canvas, .grid-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.grid-container a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.placeholder-text {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #888;
+    align-self: center;
+}
+
+.warning-box {
+    background-color: #442c2c;
+    border: 1px solid #a85050;
+    color: #f0d0d0;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.warning-box p {
+    margin: 0;
+}
